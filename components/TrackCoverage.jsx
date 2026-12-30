@@ -10,6 +10,7 @@ import enT from '../lang/track-en.json'
 const TrackMap = dynamic(() => import('./TrackMap'), { ssr: false })
 
 const STORAGE_KEY = 'track-covered-v1'
+const TOTAL_KM = 1000
 
 const fill = (text, vars) => Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, v), text)
 
@@ -55,7 +56,7 @@ export default function TrackCoverage({ lang }) {
         covered.forEach((c, i) => { if (c === '0') pending.push({ id: i, lat: track.lats[i], lon: track.lons[i] }) })
         const ids = findCoveredIds(pending, points)
         ids.forEach(i => { covered[i] = '1' })
-        log(fill(t.uploadDone, { name: file.name, n: ids.length }))
+        log(fill(t.uploadDone, { name: file.name, n: ((ids.length / track.lats.length) * 100).toFixed(1) }))
       } catch {
         log(fill(t.uploadError, { name: file.name }))
       }
@@ -68,9 +69,17 @@ export default function TrackCoverage({ lang }) {
     setBusy(false)
   }
 
+  function resetPoints() {
+    if (busy || !track || !window.confirm(t.resetConfirm)) return
+    try { localStorage.removeItem(STORAGE_KEY) } catch {}
+    setTrack({ ...track, covered: '0'.repeat(track.lats.length) })
+    setMessages([])
+  }
+
   const total = track?.lats.length || 0
   const covered = track ? track.covered.split('1').length - 1 : 0
   const percent = total ? (covered / total) * 100 : 0
+  const km = (percent / 100) * TOTAL_KM
 
 
   return (
@@ -105,10 +114,10 @@ export default function TrackCoverage({ lang }) {
             <Image src="/logo.png" alt="Driver1k000" width={200} height={200} className="w-32 h-auto" />
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{t.coverage}</p>
             <p className="text-5xl font-extrabold text-brand-green tabular-nums">{percent.toFixed(1)}%</p>
+            <p className="text-lg font-bold text-gray-700 tabular-nums">{fill(t.kmCovered, { km: km.toFixed(1), total: TOTAL_KM })}</p>
             <div className="w-full bg-red-100 rounded-full h-2 overflow-hidden">
               <div className="bg-green-600 h-2 transition-all duration-500" style={{ width: `${percent}%` }} />
             </div>
-            <p className="text-sm text-gray-600 tabular-nums">{fill(t.pointsCovered, { covered, total })}</p>
             <div className="flex gap-4 text-xs text-gray-600 mt-1">
               <span className="flex items-center gap-1"><i className="inline-block w-3 h-3 rounded-full bg-green-600" />{t.legendCovered}</span>
               <span className="flex items-center gap-1"><i className="inline-block w-3 h-3 rounded-full bg-red-600" />{t.legendUncovered}</span>
@@ -131,6 +140,10 @@ export default function TrackCoverage({ lang }) {
             <ul className="mt-3 space-y-1 text-xs text-gray-600">
               {messages.map((m, i) => <li key={i}>{m}</li>)}
             </ul>
+            <button type="button" onClick={resetPoints} disabled={busy || covered === 0}
+              className="mt-4 w-full text-sm font-medium text-red-600 border border-red-200 rounded-lg py-2 hover:bg-red-50 transition-colors disabled:opacity-40 disabled:hover:bg-transparent">
+              {t.resetButton}
+            </button>
           </div>
         </aside>
       </main>
