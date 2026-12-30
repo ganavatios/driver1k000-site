@@ -1,27 +1,30 @@
 # Estructura del Proyecto
 
 ```
-solar-power-estimator/
+driver1k000-site/
 ├── pages/
 │   ├── index.jsx            # Redirección raíz → /en/
 │   ├── es/index.jsx         # Página en español
 │   ├── en/index.jsx         # Página en inglés
-│   ├── _app.jsx             # Wrapper Next.js (estilos globales)
-│   └── api/
-│       ├── pvgis.js         # Proxy → PVGIS API (datos de radiación solar)
-│       └── pvpc-prices.js   # Precios PVPC España (datos históricos REE)
+│   └── _app.jsx             # Wrapper Next.js (estilos globales)
 ├── components/
-│   ├── Calculator.jsx       # Componente principal: formulario + resultados
-│   ├── Map.jsx              # Mapa Leaflet (carga dinámica, sin SSR)
+│   ├── TrackCoverage.jsx    # Página principal: porcentaje, km, subida de GPX y restablecer
+│   └── TrackMap.jsx         # Mapa Leaflet con el track rojo/verde (carga dinámica, sin SSR)
+├── lib/
+│   ├── gpx.js               # Parseo de ficheros GPX
+│   └── coverage.js          # Cálculo de puntos cubiertos (±0.12º)
 ├── lang/
-│   ├── es.json              # Traducciones español
-│   └── en.json              # Traducciones inglés
-├── public/                  # Assets estáticos (imágenes, favicon, etc.)
+│   ├── track-es.json        # Traducciones español
+│   └── track-en.json        # Traducciones inglés
+├── scripts/
+│   └── build-track.mjs      # Genera public/track.json desde el GPX
+├── sources/                 # GPX e imágenes originales (no se sirven)
+├── public/                  # Assets estáticos (logo, favicon, track.json, manifest)
 ├── docs/                    # Documentación
 ├── next.config.js           # Config Next.js + inyección de versión/fecha
-├── tailwind.config.js       # Config Tailwind CSS
+├── tailwind.config.js       # Config Tailwind CSS (paleta brand.navy/gold/silver)
 ├── postcss.config.js        # Config PostCSS
-├── vercel.json              # CORS headers, redirects por dominio, región fra1
+├── vercel.json              # Redirección de / a /en/
 └── package.json             # Versión, dependencias, scripts
 ```
 
@@ -29,16 +32,14 @@ solar-power-estimator/
 
 | URL | Archivo | Descripción |
 |-----|---------|-------------|
-| `/` | `vercel.json` | Redirección a `/en/` (en `ganavatios.es`, cualquier ruta va a `/es/`) |
-| `/es/` | `pages/es/index.jsx` | Calculadora en español |
-| `/en/` | `pages/en/index.jsx` | Calculadora en inglés |
-| `/api/pvgis` | `pages/api/pvgis.js` | Proxy PVGIS (serverless function) |
-| `/api/pvpc-prices` | `pages/api/pvpc-prices.js` | Precios electricidad (serverless function) |
+| `/` | `vercel.json` | Redirección a `/en/` |
+| `/es/` | `pages/es/index.jsx` | Cobertura de la ruta en español |
+| `/en/` | `pages/en/index.jsx` | Cobertura de la ruta en inglés |
 
 ## Sistema i18n
 
-Cada página carga sus traducciones desde `lang/{locale}.json` en tiempo de build. El componente `Calculator.jsx` recibe el locale como prop y selecciona el objeto de traducciones correspondiente. No hay carga dinámica de JSON en el cliente.
+Cada página carga sus traducciones desde `lang/track-{locale}.json` en tiempo de build para los metadatos, y `TrackCoverage.jsx` recibe el locale como prop y selecciona el objeto de traducciones correspondiente. No hay carga dinámica de JSON en el cliente.
 
-## APIs
+## Estado
 
-Las rutas `/api/*` son serverless functions de Next.js desplegadas en Vercel (región `fra1`, Frankfurt). Actúan como proxy para evitar restricciones de CORS al llamar a PVGIS desde el navegador.
+No hay backend ni base de datos. `public/track.json` contiene los puntos de la ruta; los puntos cubiertos se calculan en el navegador y se guardan en `localStorage`.

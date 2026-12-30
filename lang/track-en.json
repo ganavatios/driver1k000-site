@@ -16,6 +16,6 @@
   "loading": "Loading route…",
   "loadError": "Could not load the route.",
   "emptyTrack": "The route has no points. Run npm run build-track.",
-  "metaTitle": "Route coverage | Driver1k000",
-  "metaDescription": "Track of the driven route on the map with the percentage of covered points."
+  "metaTitle": "Driver1k000 | It’s not the distance, it’s what you live in every kilometer",
+  "metaDescription": "Two or four wheels, a thousand kilometers, and a story to tell."
 }

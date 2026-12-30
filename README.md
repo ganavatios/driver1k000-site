@@ -1,24 +1,22 @@
-# GanaVatios — Calculadora de Ahorro Solar
+# Driver1k000 — Cobertura de la ruta
 
-Calculadora web que estima el ahorro económico de una instalación de paneles solares usando datos reales de radiación de PVGIS (Comisión Europea).
+Web que muestra sobre un mapa la ruta de 1.000 km de Driver1k000 y el porcentaje recorrido. Al subir ficheros GPX, los puntos de la ruta cercanos a esos tracks pasan de rojo (sin cubrir) a verde (cubiertos).
 
-**Producción:** [www.ganavatios.com](https://www.ganavatios.com)
+**Producción:** [driver1k000-site.vercel.app](https://driver1k000-site.vercel.app)
 
 ## Qué hace
 
-- Mapa interactivo para seleccionar ubicación (o geolocalización automática)
-- Widgets gráficos de inclinación y orientación de paneles (drag + tap)
-- Tres modos de tarifa: PVPC con precios reales REE, tramos 2.0TD, o precio fijo personalizado
-- Resultados: producción anual/mensual/diaria, ahorro económico, CO₂ evitado, amortización
-- Botón de reto para compartir tus resultados y comparar con otros
-- Bilingüe ES/EN: `ganavatios.com` abre en inglés y `ganavatios.es` en castellano
+- Mapa interactivo (Leaflet) con el track en rojo (sin cubrir) y verde (cubierto)
+- Porcentaje de cobertura y su equivalente en kilómetros (100 % = 1.000 km)
+- Subida de uno o varios ficheros `.gpx` (±0.12º de latitud y longitud) y botón para restablecer todos los puntos
+- El progreso se guarda en el navegador (`localStorage`), sin base de datos
+- Bilingüe ES/EN: la raíz abre en inglés (`/en/`) y hay versión en castellano en `/es/`
 
 ## Stack
 
 - [Next.js 14](https://nextjs.org/) (Pages Router) + React 18 + Tailwind CSS
 - [Leaflet](https://leafletjs.com/) — mapa interactivo
-- [PVGIS API](https://re.jrc.ec.europa.eu/pvg_tools/) — datos de radiación solar
-- Vercel — deploy y serverless functions
+- Vercel — deploy
 
 ## Inicio rápido
 

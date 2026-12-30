@@ -11,23 +11,13 @@ No hay pasos manuales. El deploy de producción es siempre desde la rama `main`.
 ## Configuración de Vercel
 
 - **Framework Preset:** Next.js
-- **Región de funciones:** `fra1` (Frankfurt) — configurado en `vercel.json` para minimizar latencia a PVGIS
 - **Node.js:** 24.x
 
-## DNS
+## URL
 
-El dominio `www.ganavatios.com` apunta a Vercel mediante un registro CNAME:
+La página está alojada en `https://driver1k000-site.vercel.app` (dominio por defecto de Vercel); no hay DNS ni dominio propio que configurar. Si en el futuro se añade un dominio propio, se configura en Vercel → Settings → Domains y hay que actualizar las URLs canónicas de `pages/es/index.jsx` y `pages/en/index.jsx`.
 
-```
-Tipo:   CNAME
-Name:   www
-Value:  cname.vercel-dns.com
-TTL:    Auto
-```
-
-Configurado en el panel del proveedor de dominio. No requiere cambios salvo que se migre de plataforma.
-
-`ganavatios.es` y `www.ganavatios.es` también apuntan a Vercel. `vercel.json` redirige cualquier ruta de ese dominio a `https://www.ganavatios.com/es/`, y la raíz de `ganavatios.com` a `/en/`.
+La raíz (`/`) redirige a `/en/` mediante `vercel.json`.
 
 ## Variables de entorno
 

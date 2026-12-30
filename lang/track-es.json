@@ -16,6 +16,6 @@
   "loading": "Cargando ruta…",
   "loadError": "No se pudo cargar la ruta.",
   "emptyTrack": "La ruta no tiene puntos. Ejecuta npm run build-track.",
-  "metaTitle": "Cobertura de la ruta | Driver1k000",
-  "metaDescription": "Seguimiento de la ruta recorrida sobre el mapa con el porcentaje de puntos cubiertos."
+  "metaTitle": "Driver1k000 | No es la distancia, es lo que vives en cada kilómetro",
+  "metaDescription": "Dos o cuatro ruedas, mil kilómetros y una historia que contar."
 }

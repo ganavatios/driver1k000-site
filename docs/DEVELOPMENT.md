@@ -31,16 +31,14 @@ El track base está en `public/track.json` (generado desde el GPX con `npm run b
 
 ## Traducciones
 
-Los textos de la interfaz están en `lang/es.json` y `lang/en.json`. Cada clave aparece en ambos archivos. Para añadir o modificar un texto, editar los dos archivos en paralelo.
+Los textos de la interfaz están en `lang/track-es.json` y `lang/track-en.json`. Cada clave aparece en ambos archivos. Para añadir o modificar un texto, editar los dos archivos en paralelo.
 
 ## Añadir un idioma nuevo
 
-1. Crear `lang/fr.json` copiando `lang/en.json` y traduciendo todos los valores (mantener las claves exactas)
-2. Crear `pages/fr/index.jsx` copiando `pages/en/index.jsx` y cambiando el locale a `'fr'`
-3. Si el idioma tiene dominio propio, añadir su redirección por `host` en `vercel.json`
-
-El componente `Calculator.jsx` carga las traducciones en base al locale que recibe como prop — no hace falta modificarlo.
+1. Crear `lang/track-fr.json` copiando `lang/track-en.json` y traduciendo todos los valores (mantener las claves exactas)
+2. Crear `pages/fr/index.jsx` copiando `pages/en/index.jsx` y cambiando el import de traducciones y el `lang` a `fr`
+3. Registrar el idioma en `components/TrackCoverage.jsx` (selección de traducciones y selector de idioma de la cabecera)
 
 ## Versión
 
-La versión se gestiona únicamente en `package.json`. No hay `version.json` ni script automático — se bumpa a mano antes de hacer commit. El footer de la app muestra la versión y la fecha del último build, inyectadas en tiempo de compilación desde `next.config.js`.
+La versión se gestiona únicamente en `package.json`. No hay `version.json` ni script automático — se bumpa a mano antes de hacer commit. `next.config.js` la inyecta junto con la fecha de build como `NEXT_PUBLIC_VERSION` y `NEXT_PUBLIC_BUILD_DATE`.

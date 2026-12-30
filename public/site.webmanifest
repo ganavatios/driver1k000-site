@@ -1,7 +1,7 @@
 {
-  "name": "GanaVatios - Calculadora Solar",
-  "short_name": "GanaVatios",
-  "description": "Calcula el ahorro de tu instalación solar con datos reales de radiación PVGIS",
+  "name": "Driver1k000",
+  "short_name": "Driver1k000",
+  "description": "Dos o cuatro ruedas, mil kilómetros y una historia que contar.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -22,5 +22,5 @@
   "orientation": "any",
   "lang": "es",
   "dir": "ltr",
-  "categories": ["energy", "utilities", "productivity"]
+  "categories": ["travel", "navigation"]
 }
