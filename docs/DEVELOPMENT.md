@@ -18,10 +18,7 @@ La app estará en `http://localhost:3000`, que redirige a `/en/`. La versión en
 
 Las páginas `/es/` y `/en/` muestran el track de `sources/mapstogpx20261229_200230.gpx` sobre el mapa (rojo = sin cubrir, verde = cubierto) con el porcentaje de cobertura. Al subir uno o varios `.gpx`, cada punto del track pasa a cubierto si existe un punto subido a ±0.12º de latitud y longitud (`lib/coverage.js`).
 
-Los puntos se guardan en una base de datos libSQL/SQLite (tabla `track_points`):
-
-- **Local:** archivo `data/track.db`, sin configuración. Sembrar con `npm run seed` (`npm run seed -- --force` reinicia todos los puntos a «sin cubrir»; acepta otra ruta GPX como argumento).
-- **Vercel:** crear una base en [Turso](https://turso.tech) y definir `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` (en Vercel y en `.env.local` para sembrarla con `npm run seed`).
+El track base está en `public/track.json` (generado desde el GPX con `npm run build-track [archivo.gpx]`). No hay base de datos ni estado en el servidor: los puntos cubiertos se calculan en el navegador y se guardan en su `localStorage` (clave `track-covered-v1`), así que cada navegador tiene su propio progreso. Para reiniciarlo hay que borrar los datos del sitio.
 
 ## Scripts disponibles
 
@@ -30,7 +27,7 @@ Los puntos se guardan en una base de datos libSQL/SQLite (tabla `track_points`):
 | `npm run dev` | Servidor de desarrollo con hot reload |
 | `npm run build` | Build de producción |
 | `npm start` | Arrancar build de producción en local |
-| `npm run seed` | Crear los puntos del track en la base de datos (si está vacía) |
+| `npm run build-track` | Regenerar `public/track.json` desde el GPX |
 
 ## Traducciones
 

@@ -29,6 +29,3 @@ Thumbs.db
 .next/
 node_modules/
 .env.local
-
-# Local SQLite database
-data/

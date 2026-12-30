@@ -12,8 +12,8 @@
   "uploadNoPoints": "{name}: no contiene posiciones GPS",
   "uploadError": "{name}: no se pudo procesar",
   "loading": "Cargando ruta…",
-  "loadError": "No se pudo cargar la ruta. ¿Está sembrada la base de datos?",
-  "emptyTrack": "La base de datos no tiene puntos. Ejecuta npm run seed.",
+  "loadError": "No se pudo cargar la ruta.",
+  "emptyTrack": "La ruta no tiene puntos. Ejecuta npm run build-track.",
   "metaTitle": "Cobertura de la ruta | Driver1k000",
   "metaDescription": "Seguimiento de la ruta recorrida sobre el mapa con el porcentaje de puntos cubiertos."
 }

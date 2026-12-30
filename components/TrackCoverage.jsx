@@ -1,26 +1,25 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import { parseGpx } from '../lib/gpx'
+import { findCoveredIds } from '../lib/coverage'
 import esT from '../lang/track-es.json'
 import enT from '../lang/track-en.json'
 
 const TrackMap = dynamic(() => import('./TrackMap'), { ssr: false })
 
-const CHUNK_SIZE = 20000
+const STORAGE_KEY = 'track-covered-v1'
 
 const fill = (text, vars) => Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, v), text)
 
-// ~1 m precision is plenty and removes repeated positions before sending
-function dedupe(points) {
-  const seen = new Set()
-  return points.filter(([lat, lon]) => {
-    const key = `${lat.toFixed(5)},${lon.toFixed(5)}`
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+// The covered state is a string of '0'/'1' per track point, kept in the browser's localStorage
+function loadCovered(total) {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved && saved.length === total) return saved
+  } catch {}
+  return '0'.repeat(total)
 }
 
 export default function TrackCoverage({ lang }) {
@@ -33,52 +32,46 @@ export default function TrackCoverage({ lang }) {
   const [messages, setMessages] = useState([])
   const [dragging, setDragging] = useState(false)
 
-  const loadTrack = useCallback(async () => {
-    try {
-      const res = await fetch('/api/track/')
-      if (!res.ok) throw new Error(res.status)
-      setTrack(await res.json())
-      setLoadError(false)
-    } catch {
-      setLoadError(true)
-    }
+  useEffect(() => {
+    fetch('/track.json')
+      .then(res => { if (!res.ok) throw new Error(res.status); return res.json() })
+      .then(({ lats, lons }) => setTrack({ lats, lons, covered: loadCovered(lats.length) }))
+      .catch(() => setLoadError(true))
   }, [])
-
-  useEffect(() => { loadTrack() }, [loadTrack])
 
   async function processFiles(fileList) {
     const files = Array.from(fileList).filter(f => f.name.toLowerCase().endsWith('.gpx'))
-    if (!files.length || busy) return
+    if (!files.length || busy || !track) return
     setBusy(true)
     setMessages([])
     const log = msg => setMessages(m => [...m, msg])
+    const covered = track.covered.split('')
 
     for (const file of files) {
       try {
-        const points = dedupe(parseGpx(await file.text()))
+        const points = parseGpx(await file.text())
         if (!points.length) { log(fill(t.uploadNoPoints, { name: file.name })); continue }
-        let newly = 0
-        for (let i = 0; i < points.length; i += CHUNK_SIZE) {
-          const res = await fetch('/api/track/upload/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ points: points.slice(i, i + CHUNK_SIZE) }),
-          })
-          if (!res.ok) throw new Error(res.status)
-          newly += (await res.json()).newlyCovered
-        }
-        log(fill(t.uploadDone, { name: file.name, n: newly }))
+        const pending = []
+        covered.forEach((c, i) => { if (c === '0') pending.push({ id: i, lat: track.lats[i], lon: track.lons[i] }) })
+        const ids = findCoveredIds(pending, points)
+        ids.forEach(i => { covered[i] = '1' })
+        log(fill(t.uploadDone, { name: file.name, n: ids.length }))
       } catch {
         log(fill(t.uploadError, { name: file.name }))
       }
+      await new Promise(r => setTimeout(r))
     }
-    await loadTrack()
+
+    const next = covered.join('')
+    try { localStorage.setItem(STORAGE_KEY, next) } catch {}
+    setTrack({ ...track, covered: next })
     setBusy(false)
   }
 
-  const total = track?.total || 0
-  const covered = track?.coveredCount || 0
+  const total = track?.lats.length || 0
+  const covered = track ? track.covered.split('1').length - 1 : 0
   const percent = total ? (covered / total) * 100 : 0
+
 
   return (
     <div className="min-h-screen bg-gray-50 pb-8">
