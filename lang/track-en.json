@@ -1,0 +1,19 @@
+{
+  "title": "Route coverage",
+  "claim": "Route driven",
+  "coverage": "Coverage",
+  "pointsCovered": "{covered} of {total} points covered",
+  "legendCovered": "Covered",
+  "legendUncovered": "Not covered",
+  "uploadTitle": "Upload GPX track",
+  "uploadHint": "Drag one or more .gpx files here or click to select them",
+  "processing": "Processing files…",
+  "uploadDone": "{name}: {n} new points covered",
+  "uploadNoPoints": "{name}: no GPS positions found",
+  "uploadError": "{name}: could not be processed",
+  "loading": "Loading route…",
+  "loadError": "Could not load the route. Has the database been seeded?",
+  "emptyTrack": "The database has no points. Run npm run seed.",
+  "metaTitle": "Route coverage | Driver1k000",
+  "metaDescription": "Track of the driven route on the map with the percentage of covered points."
+}

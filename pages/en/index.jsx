@@ -1,23 +1,24 @@
 import Head from 'next/head'
-import Calculator from '../../components/Calculator'
+import TrackCoverage from '../../components/TrackCoverage'
+import t from '../../lang/track-en.json'
 
 export default function EnPage() {
   return (
     <>
       <Head>
-        <title>Solar Savings Calculator | GanaVatios</title>
-        <meta name="description" content="Calculate the potential savings of a photovoltaic installation based on your location, installed power and electricity tariff." />
+        <title>{t.metaTitle}</title>
+        <meta name="description" content={t.metaDescription} />
         <meta name="language" content="English" />
         <link rel="canonical" href="https://www.ganavatios.com/en/" />
         <link rel="alternate" hrefLang="es" href="https://www.ganavatios.com/es/" />
         <link rel="alternate" hrefLang="en" href="https://www.ganavatios.com/en/" />
         <link rel="alternate" hrefLang="x-default" href="https://www.ganavatios.com/en/" />
         <meta property="og:url" content="https://www.ganavatios.com/en/" />
-        <meta property="og:title" content="Solar Savings Calculator | GanaVatios" />
-        <meta property="og:description" content="Calculate the potential savings of a photovoltaic installation based on your location." />
+        <meta property="og:title" content={t.metaTitle} />
+        <meta property="og:description" content={t.metaDescription} />
         <meta property="og:image" content="https://www.ganavatios.com/logo.png" />
       </Head>
-      <Calculator lang="en" />
+      <TrackCoverage lang="en" />
     </>
   )
 }

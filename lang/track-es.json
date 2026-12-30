@@ -1,0 +1,19 @@
+{
+  "title": "Cobertura de la ruta",
+  "claim": "Ruta recorrida",
+  "coverage": "Cobertura",
+  "pointsCovered": "{covered} de {total} puntos cubiertos",
+  "legendCovered": "Cubierto",
+  "legendUncovered": "Sin cubrir",
+  "uploadTitle": "Subir recorrido GPX",
+  "uploadHint": "Arrastra uno o varios archivos .gpx aquí o haz clic para seleccionarlos",
+  "processing": "Procesando archivos…",
+  "uploadDone": "{name}: {n} puntos nuevos cubiertos",
+  "uploadNoPoints": "{name}: no contiene posiciones GPS",
+  "uploadError": "{name}: no se pudo procesar",
+  "loading": "Cargando ruta…",
+  "loadError": "No se pudo cargar la ruta. ¿Está sembrada la base de datos?",
+  "emptyTrack": "La base de datos no tiene puntos. Ejecuta npm run seed.",
+  "metaTitle": "Cobertura de la ruta | Driver1k000",
+  "metaDescription": "Seguimiento de la ruta recorrida sobre el mapa con el porcentaje de puntos cubiertos."
+}
