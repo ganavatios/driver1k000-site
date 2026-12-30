@@ -111,7 +111,7 @@ export default function TrackCoverage({ lang }) {
 
         <aside className="lg:w-80 space-y-4">
           <div className="bg-white rounded-2xl shadow-sm border border-brand-navy-100 border-t-4 border-t-brand-gold p-5 flex flex-col items-center gap-2">
-            <Image src="/logo.png" alt="Driver1k000" width={200} height={200} className="w-32 h-auto" />
+            <Image src="/logo.png" alt="Driver1k000" width={480} height={480} className="w-60 h-auto" />
             <p className="text-xs font-semibold text-brand-navy-500 uppercase tracking-wider">{t.coverage}</p>
             <p className="text-5xl font-extrabold text-brand-navy tabular-nums">{percent.toFixed(1)}%</p>
             <p className="text-lg font-bold text-brand-gold-dark tabular-nums">{fill(t.kmCovered, { km: km.toFixed(1), total: TOTAL_KM })}</p>

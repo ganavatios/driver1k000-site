@@ -6,14 +6,13 @@ solar-power-estimator/
 │   ├── index.jsx            # Redirección raíz → /en/
 │   ├── es/index.jsx         # Página en español
 │   ├── en/index.jsx         # Página en inglés
-│   ├── _app.jsx             # Wrapper Next.js (estilos globales + burbuja de chat)
+│   ├── _app.jsx             # Wrapper Next.js (estilos globales)
 │   └── api/
 │       ├── pvgis.js         # Proxy → PVGIS API (datos de radiación solar)
 │       └── pvpc-prices.js   # Precios PVPC España (datos históricos REE)
 ├── components/
 │   ├── Calculator.jsx       # Componente principal: formulario + resultados
 │   ├── Map.jsx              # Mapa Leaflet (carga dinámica, sin SSR)
-│   └── ChatBubble.jsx       # Burbuja flotante con el chat (n8n) embebido en un iframe, uno por idioma
 ├── lang/
 │   ├── es.json              # Traducciones español
 │   └── en.json              # Traducciones inglés
