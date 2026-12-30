@@ -31,7 +31,7 @@ export default function ChatBubble() {
       )}
 
       <button type="button" onClick={toggle} aria-label={isOpen ? chat.close : chat.open} aria-expanded={isOpen}
-        className="fixed bottom-4 right-4 z-[1100] flex h-14 w-14 items-center justify-center rounded-full bg-brand-green text-white shadow-lg transition-transform hover:scale-105">
+        className="fixed bottom-4 right-4 z-[1100] flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand-gold bg-brand-navy text-brand-gold-light shadow-lg transition-transform hover:scale-105">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
           {isOpen
             ? <path d="M6 6l12 12M18 6L6 18" />

@@ -83,17 +83,17 @@ export default function TrackCoverage({ lang }) {
 
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-8">
-      <header className="bg-gradient-to-r from-brand-green to-brand-blue shadow-md">
+    <div className="min-h-screen bg-brand-navy-50 pb-8">
+      <header className="bg-gradient-to-r from-brand-navy to-brand-navy-700 border-b-4 border-brand-gold shadow-md">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div>
-            <p className="text-white font-extrabold text-lg leading-tight tracking-tight">Driver1k000</p>
-            <p className="text-white/75 text-xs leading-tight">{t.claim}</p>
+            <p className="text-brand-gold-light font-extrabold text-lg leading-tight tracking-tight">Driver1k000</p>
+            <p className="text-brand-silver text-xs leading-tight">{t.claim}</p>
           </div>
-          <div className="flex gap-1 items-center bg-white/20 rounded-lg p-1">
+          <div className="flex gap-1 items-center bg-white/10 rounded-lg p-1">
             {['es', 'en'].map(l => (
               <button key={l} onClick={() => router.push(`/${l}/`)}
-                className={`text-sm font-bold px-3 py-1 rounded-md transition-colors ${lang === l ? 'bg-white text-brand-green' : 'text-white hover:bg-white/20'}`}>
+                className={`text-sm font-bold px-3 py-1 rounded-md transition-colors ${lang === l ? 'bg-brand-gold text-brand-navy' : 'text-brand-silver hover:bg-white/10'}`}>
                 {l.toUpperCase()}
               </button>
             ))}
@@ -102,7 +102,7 @@ export default function TrackCoverage({ lang }) {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 pt-6 flex flex-col lg:flex-row gap-4">
-        <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-3 h-[60vh] lg:h-[75vh]">
+        <div className="flex-1 bg-white rounded-2xl shadow-sm border border-brand-navy-100 p-3 h-[60vh] lg:h-[75vh]">
           {track && total > 0 && <TrackMap track={track} />}
           {!track && !loadError && <p className="p-4 text-sm text-gray-500">{t.loading}</p>}
           {loadError && <p className="p-4 text-sm text-red-600">{t.loadError}</p>}
@@ -110,13 +110,13 @@ export default function TrackCoverage({ lang }) {
         </div>
 
         <aside className="lg:w-80 space-y-4">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col items-center gap-2">
+          <div className="bg-white rounded-2xl shadow-sm border border-brand-navy-100 border-t-4 border-t-brand-gold p-5 flex flex-col items-center gap-2">
             <Image src="/logo.png" alt="Driver1k000" width={200} height={200} className="w-32 h-auto" />
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">{t.coverage}</p>
-            <p className="text-5xl font-extrabold text-brand-green tabular-nums">{percent.toFixed(1)}%</p>
-            <p className="text-lg font-bold text-gray-700 tabular-nums">{fill(t.kmCovered, { km: km.toFixed(1), total: TOTAL_KM })}</p>
-            <div className="w-full bg-red-100 rounded-full h-2 overflow-hidden">
-              <div className="bg-green-600 h-2 transition-all duration-500" style={{ width: `${percent}%` }} />
+            <p className="text-xs font-semibold text-brand-navy-500 uppercase tracking-wider">{t.coverage}</p>
+            <p className="text-5xl font-extrabold text-brand-navy tabular-nums">{percent.toFixed(1)}%</p>
+            <p className="text-lg font-bold text-brand-gold-dark tabular-nums">{fill(t.kmCovered, { km: km.toFixed(1), total: TOTAL_KM })}</p>
+            <div className="w-full bg-brand-navy-100 rounded-full h-2 overflow-hidden">
+              <div className="bg-gradient-to-r from-brand-gold-dark to-brand-gold-light h-2 transition-all duration-500" style={{ width: `${percent}%` }} />
             </div>
             <div className="flex gap-4 text-xs text-gray-600 mt-1">
               <span className="flex items-center gap-1"><i className="inline-block w-3 h-3 rounded-full bg-green-600" />{t.legendCovered}</span>
@@ -124,14 +124,14 @@ export default function TrackCoverage({ lang }) {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h2 className="text-sm font-semibold text-gray-700 mb-3">{t.uploadTitle}</h2>
+          <div className="bg-white rounded-2xl shadow-sm border border-brand-navy-100 p-5">
+            <h2 className="text-sm font-semibold text-brand-navy mb-3">{t.uploadTitle}</h2>
             <div
               onClick={() => !busy && inputRef.current?.click()}
               onDragOver={e => { e.preventDefault(); setDragging(true) }}
               onDragLeave={() => setDragging(false)}
               onDrop={e => { e.preventDefault(); setDragging(false); processFiles(e.dataTransfer.files) }}
-              className={`border-2 border-dashed rounded-xl p-6 text-center text-sm cursor-pointer transition-colors ${dragging ? 'border-brand-green bg-green-50' : 'border-gray-300 text-gray-500 hover:bg-gray-50'} ${busy ? 'opacity-60 cursor-wait' : ''}`}>
+              className={`border-2 border-dashed rounded-xl p-6 text-center text-sm cursor-pointer transition-colors ${dragging ? 'border-brand-gold bg-amber-50' : 'border-brand-silver text-brand-navy-500 hover:bg-brand-navy-50'} ${busy ? 'opacity-60 cursor-wait' : ''}`}>
               {t.uploadHint}
             </div>
             <input ref={inputRef} type="file" accept=".gpx" multiple className="hidden"
