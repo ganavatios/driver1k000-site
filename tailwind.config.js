@@ -7,21 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Palette taken from www.driver1k000.es (Blocksy theme)
         brand: {
-          navy: {
-            DEFAULT: '#0b2545',
-            700: '#13315c',
-            500: '#1d4e89',
-            100: '#dfe6f0',
-            50: '#f2f5f9',
-          },
-          gold: {
-            DEFAULT: '#c9a24b',
-            light: '#e8c872',
-            dark: '#8f6d1f',
-          },
-          silver: '#c8d0da',
+          yellow: '#ffcd05',
+          amber: '#fcb424',
+          ink: '#0a0500',
+          text: '#504e4a',
+          mist: '#edeff2',
+          snow: '#f9fafb',
+          footer: '#181818',
         },
+      },
+      fontFamily: {
+        sans: ['var(--font-open-sans)', 'Open Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },

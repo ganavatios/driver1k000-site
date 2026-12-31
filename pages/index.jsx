@@ -9,10 +9,10 @@ export default function Root() {
   }, [router])
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-brand-navy to-brand-navy-700">
-      <div className="text-center text-white">
-        <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-sm opacity-80">Redirecting... / Redirigiendo...</p>
+    <div className="flex items-center justify-center min-h-screen     bg-brand-snow">
+          <div className="text-center text-brand-text">
+            <div className="w-12 h-12 border-4 border-brand-mist border-t-brand-yellow rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-sm">Redirecting... / Redirigiendo...</p>
       </div>
     </div>
   )

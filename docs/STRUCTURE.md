@@ -6,9 +6,11 @@ driver1k000-site/
 │   ├── index.jsx            # Redirección raíz → /en/
 │   ├── es/index.jsx         # Página en español
 │   ├── en/index.jsx         # Página en inglés
-│   └── _app.jsx             # Wrapper Next.js (estilos globales)
+│   ├── _app.jsx             # Wrapper Next.js (estilos globales)
+│   └── api/challenge-complete.js  # Envía el correo de reto superado (SMTP)
 ├── components/
 │   ├── TrackCoverage.jsx    # Página principal: porcentaje, km, subida de GPX y restablecer
+│   ├── ChallengeModal.jsx   # Cuadro de email al superar el 98%
 │   └── TrackMap.jsx         # Mapa Leaflet con el track rojo/verde (carga dinámica, sin SSR)
 ├── lib/
 │   ├── gpx.js               # Parseo de ficheros GPX
@@ -22,7 +24,7 @@ driver1k000-site/
 ├── public/                  # Assets estáticos (logo, favicon, track.json, manifest)
 ├── docs/                    # Documentación
 ├── next.config.js           # Config Next.js + inyección de versión/fecha
-├── tailwind.config.js       # Config Tailwind CSS (paleta brand.navy/gold/silver)
+├── tailwind.config.js       # Config Tailwind CSS (paleta brand.yellow/amber/ink/text/mist/snow/footer, igual que driver1k000.es)
 ├── postcss.config.js        # Config PostCSS
 ├── vercel.json              # Redirección de / a /en/
 └── package.json             # Versión, dependencias, scripts
