@@ -21,7 +21,17 @@ La raíz (`/`) redirige a `/en/` mediante `vercel.json`.
 
 ## Variables de entorno
 
-No hay variables de entorno configuradas en Vercel. La versión y fecha de build se inyectan automáticamente desde `next.config.js` como `NEXT_PUBLIC_VERSION` y `NEXT_PUBLIC_BUILD_DATE`.
+No hay variables de entorno públicas. La versión y fecha de build se inyectan automáticamente desde `next.config.js` como `NEXT_PUBLIC_VERSION` y `NEXT_PUBLIC_BUILD_DATE`.
+
+Para el aviso de reto superado (`pages/api/challenge-complete.js`, se activa al superar el 98%) hay que definir en Vercel estas variables de servidor:
+
+| Variable | Descripción |
+|----------|-------------|
+| `SMTP_HOST` | Servidor SMTP |
+| `SMTP_PORT` | Puerto (por defecto `465`, TLS implícito) |
+| `SMTP_USER` / `SMTP_PASS` | Credenciales SMTP |
+| `MAIL_FROM` | Remitente (opcional, por defecto `SMTP_USER`) |
+| `MAIL_TO` | Destinatario (opcional, por defecto `info@driver1k000.es`) |
 
 ## Rollback
 
