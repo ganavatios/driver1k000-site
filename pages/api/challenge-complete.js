@@ -13,7 +13,11 @@ export default async function handler(req, res) {
   if (email.length > 254 || !EMAIL_RE.test(email)) return res.status(400).json({ error: 'invalid_email' })
   if (!Number.isFinite(percent) || percent <= 98 || percent > 100) return res.status(400).json({ error: 'invalid_progress' })
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO = 'info@driver1k000.es' } = process.env
+  const { SMTP_PORT, MAIL_FROM, MAIL_TO = 'info@driver1k000.es' } = process.env
+  const SMTP_HOST = process.env.SMTP_HOST?.trim()
+  const SMTP_USER = process.env.SMTP_USER?.trim()
+  // Google shows app passwords in groups separated by spaces; whitespace is never part of the password
+  const SMTP_PASS = process.env.SMTP_PASS?.replace(/\s+/g, '')
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return res.status(500).json({ error: 'mail_not_configured' })
 
   const port = Number(SMTP_PORT) || 465
